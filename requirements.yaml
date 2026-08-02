@@ -1,0 +1,24 @@
+name: dbsuit
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - pytorch>=2.0
+  - pytorch-cuda=11.8
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - mpi4py
+  - tensorboard
+  - pip:
+      - einops
+      - blobfile
+      - piq
+      - tqdm
+      - wandb
+
