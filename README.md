@@ -35,6 +35,20 @@ Data for training, validation, and testing are stored in separate [Feather](http
 
 The dataset paths are configured via `data_path` in `datasets/mri2pet_surface.py`. Intensity normalization ranges and the diagnosis mapping can be adjusted in the same file according to the employed dataset statistics.
 
+The `fs_data` / `fs_data_volumes` columns hold the FreeSurfer-derived global and subcortical measurements used as tabular conditioning, summarized below.
+
+**FreeSurfer-derived MRI surface and subcortical measurements used in this study**
+
+| Category | Measures |
+| --- | --- |
+| Ventricular and CSF spaces | Lateral ventricle; inferior lateral ventricle; third ventricle; fourth ventricle; fifth ventricle; cerebrospinal fluid |
+| Cerebellar structures | Cerebellar white matter; cerebellar cortex |
+| Subcortical gray-matter structures | Thalamus; caudate; putamen; pallidum; hippocampus; amygdala; accumbens area; ventral diencephalon |
+| Brainstem and other structures | Brainstem; optic chiasm; vessel volume; choroid plexus |
+| Corpus callosum | Posterior; mid-posterior; central; mid-anterior; anterior corpus callosum |
+| Global brain-volume measures | Segmented brain volume; cortical volume; cerebral white-matter volume; subcortical gray-matter volume; total gray-matter volume; supratentorial volume; supratentorial volume excluding ventricles; brain mask volume; estimated total intracranial volume |
+| Normalized global measures | Segmented brain volume normalized by estimated total intracranial volume; brain mask volume normalized by estimated total intracranial volume |
+
 ## Usage
 
 The package uses [PyTorch](https://pytorch.org). All hyper-parameters and conditioning options are set in `args.sh`, which is sourced by the training and testing scripts.
